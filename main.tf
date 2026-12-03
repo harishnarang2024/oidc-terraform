@@ -108,7 +108,7 @@ resource "aws_security_group" "allow_ssh" {
 resource "aws_instance" "kopal" {
   ami           = "ami-0ecb62995f68bb549"
   instance_type = "t2.micro"
-  key_name      = "testkey"
+  key_name      = "karantest"
   vpc_security_group_ids = [ "${aws_security_group.allow_ssh.id}" ]
   subnet_id                   = aws_subnet.harishsubnet.id
   associate_public_ip_address = true
@@ -131,7 +131,7 @@ EOF
 resource "aws_instance" "kopal1" {
   ami           = "ami-0ecb62995f68bb549"
   instance_type = "t2.micro"
-  key_name      = "testkey"
+  key_name      = "karantest"
    vpc_security_group_ids = [ "${aws_security_group.allow_ssh.id}" ]
   subnet_id                   = aws_subnet.harishsubnet1.id
   associate_public_ip_address = true

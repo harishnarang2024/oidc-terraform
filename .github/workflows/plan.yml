@@ -25,7 +25,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1
+          aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v2
@@ -38,11 +38,11 @@ jobs:
         continue-on-error: true
 
       - name: Terraform Init
-        run: | 
+        run: |
           terraform init -input=false \
-            -backend-config="bucket=karant1" \
-            -backend-config="key=eks2/github-actions/terraform.tfstate" \
-            -backend-config="region=us-east-1"
+            -backend-config="bucket=${{ secrets.S3_BUCKET }}" \
+            -backend-config="key=${{ secrets.STATE_FILE }}" \
+            -backend-config="region=${{ secrets.AWS_REGION }}"
 
       - name: Terraform Validate
         id: validate

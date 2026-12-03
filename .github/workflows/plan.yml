@@ -14,7 +14,7 @@ defaults:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-#    defaults:
+##    defaults:
 #      run:
 #        shell: bash
     steps:
@@ -39,10 +39,7 @@ jobs:
 
       - name: Terraform Init
         run: |
-          terraform init -input=false \
-            -backend-config="bucket=${{ secrets.S3_BUCKET }}" \
-            -backend-config="key=${{ secrets.STATE_FILE }}" \
-            -backend-config="region=${{ secrets.AWS_REGION }}"
+          terraform init -input=false -backend-config="bucket=${{ secrets.S3_BUCKET }}" -backend-config="key=${{ secrets.STATE_FILE }}" -backend-config="region=${{ secrets.AWS_REGION }}"
 
       - name: Terraform Validate
         id: validate

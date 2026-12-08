@@ -1,3 +1,3 @@
 From nginx
-RUN echo "MAATARANI1234567891011" > /usr/share/nginx/html/index.html
+RUN echo "sheru" > /usr/share/nginx/html/index.html
 EXPOSE 80
